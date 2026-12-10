@@ -10,17 +10,15 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 import joblib
 from preprocess import clean_text
 
-# ===== 1. 加载数据 =====
+#  加载数据 
 dataset = load_dataset("stanfordnlp/imdb")
 train_df = pd.DataFrame(dataset['train'])
 test_df = pd.DataFrame(dataset['test'])
 
 print(f"训练集: {len(train_df)}, 测试集: {len(test_df)}")
 
-# ===== 2. 清洗 =====
-print("清洗训练集文本...")
+# 清洗
 train_df['clean_text'] = train_df['text'].apply(clean_text)
-print("清洗测试集文本...")
 test_df['clean_text'] = test_df['text'].apply(clean_text)
 
 # ===== 3. TF-IDF 特征工程 =====
@@ -36,7 +34,7 @@ X_test = vectorizer.transform(test_df['clean_text'])
 y_train = train_df['label'].values
 y_test = test_df['label'].values
 
-# ===== 4. 三模型训练与对比 =====
+# 三模型训练与对比 
 models = {
     '朴素贝叶斯': MultinomialNB(alpha=0.5),
     '逻辑回归': LogisticRegression(C=1.0, max_iter=1000, solver='liblinear'),
